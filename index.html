@@ -2,81 +2,92 @@
 <html>
 <head>
 <style>
-body {
-    background-color: #58B2FF;
-    display: flex;
-    justify-content: center;
-    align-items: stretch; /* 維持等高關鍵 */
-    gap: 30px;
-    padding: 50px;
-    min-height: 100vh;
-    margin: 0;
-    box-sizing: border-box;
-}
+    body {
+        background-color: #58B2FF;
+        display: flex;
+        /* 改為 flex-start 或是讓內容自適應，才不會強行拉伸 */
+        justify-content: center; 
+        align-items: center; 
+        gap: 20px;
+        padding: 50px;
+        min-height: 100vh;
+        margin: 0;
+        box-sizing: border-box;
+    }
 
-.card {
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
+    .card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        /* 移除原本的 flex: 1，改用 width 配合 max-width */
+        width: 100%; 
+    }
 
-/* 限制 (a) 的寬度 */
-.layout-a {
-    flex: 1;
-    max-width: 480px; 
-}
+    /* 關鍵修正：確保 a 真的受限於 480px，且不被強行放大 */
+    .layout-a { 
+        max-width: 480px; 
+        flex: 0 1 480px; /* 不放大，但可縮小，基礎寬度 480 */
+    }
 
-/* 讓 (b) 可以比 (a) 寬一點點 */
-.layout-b {
-    flex: 1.5; 
-    max-width: 700px;
-}
+    .layout-b { 
+        max-width: 700px; 
+        flex: 0 1 700px; /* 不放大，但可縮小，基礎寬度 700 */
+    }
 
-.header-box {
-    background-color: #A2D149;
-    height: 80px;
-    margin-bottom: 15px;
-    border-radius: 0px;
-}
+    /* 綠色區塊樣式 */
+    .header-box {
+        background-color: #A2D149;
+        margin-bottom: 15px;
+    }
+    
+    .layout-a .header-box { height: 80px; }
+    .layout-b .header-box { height: 120px; }
 
-.content-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-    flex-grow: 1; /* 撐開中間區域 */
-}
+    /* 藍色區塊容器 */
+    .content-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        height: 180px; 
+    }
 
-.blue-box {
-    background-color: #00BCC9;
-    border-radius: 0px;
-    flex: 1; /* a 裡面會平分高度，b 裡面會平分寬度 */
-}
+    .blue-box {
+        background-color: #00BCC9;
+        flex: 1; 
+    }
 
-.layout-a .content-container { flex-direction: column; }
-.layout-b .content-container { flex-direction: row;  }
+    .layout-a .content-container { flex-direction: column; }
+    .layout-b .content-container { flex-direction: row;  }
 
-.footer-container {
-    display: flex;
-    gap: 8px;
-    margin-top: auto; /* 確保 footer 永遠在最下面 */
-}
+    /* 灰色區塊容器 */
+    .footer-container {
+        display: grid;
+        gap: 8px;
+    }
 
-.gray-box {
-    background-color: #E9ECEF;
-    height: 35px;
-    flex: 1;
-    border-radius: 0px;
-}
+    .layout-a .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
 
-.arrow {
-    display: flex;
-    align-items: center;
-    font-size: 40px;
-    color: orange;
-}
+    .layout-b .footer-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gray-box {
+        background-color: #E9ECEF;
+        height: 35px;
+    }
+
+    .arrow {
+        display: flex;
+        align-items: center;
+        font-size: 40px;
+        color: orange;
+        flex-shrink: 0; /* 防止箭頭被擠壓 */
+    }
 </style>
 </head>
 <body>
@@ -91,8 +102,9 @@ body {
         <div class="footer-container">
             <div class="gray-box"></div>
             <div class="gray-box"></div>
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
         </div>
-        <p style="text-align:center; margin-top:15px; font-weight:bold;">(a)</p>
     </div>
 
     <div class="arrow">↔</div>
@@ -110,10 +122,7 @@ body {
             <div class="gray-box"></div>
             <div class="gray-box"></div>
         </div>
-        <p style="text-align:center; margin-top:15px; font-weight:bold;">(b)</p>
     </div>
 
 </body>
 </html>
-
-
