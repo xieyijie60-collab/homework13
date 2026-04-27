@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    background-color: #58B2FF;
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* 維持等高關鍵 */
+    gap: 30px;
+    padding: 50px;
+    min-height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* 限制 (a) 的寬度 */
+.layout-a {
+    flex: 1;
+    max-width: 480px; 
+}
+
+/* 讓 (b) 可以比 (a) 寬一點點 */
+.layout-b {
+    flex: 1.5; 
+    max-width: 700px;
+}
+
+.header-box {
+    background-color: #A2D149;
+    height: 80px;
+    margin-bottom: 15px;
+    border-radius: 0px;
+}
+
+.content-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-grow: 1; /* 撐開中間區域 */
+}
+
+.blue-box {
+    background-color: #00BCC9;
+    border-radius: 0px;
+    flex: 1; /* a 裡面會平分高度，b 裡面會平分寬度 */
+}
+
+.layout-a .content-container { flex-direction: column; }
+.layout-b .content-container { flex-direction: row;  }
+
+.footer-container {
+    display: flex;
+    gap: 8px;
+    margin-top: auto; /* 確保 footer 永遠在最下面 */
+}
+
+.gray-box {
+    background-color: #E9ECEF;
+    height: 35px;
+    flex: 1;
+    border-radius: 0px;
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    font-size: 40px;
+    color: orange;
+}
+</style>
+</head>
+<body>
+
+    <div class="card layout-a">
+        <div class="header-box"></div>
+        <div class="content-container">
+            <div class="blue-box"></div>
+            <div class="blue-box"></div>
+            <div class="blue-box"></div>
+        </div>
+        <div class="footer-container">
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+        </div>
+        <p style="text-align:center; margin-top:15px; font-weight:bold;">(a)</p>
+    </div>
+
+    <div class="arrow">↔</div>
+
+    <div class="card layout-b">
+        <div class="header-box"></div>
+        <div class="content-container">
+            <div class="blue-box"></div>
+            <div class="blue-box"></div>
+            <div class="blue-box"></div>
+        </div>
+        <div class="footer-container">
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+            <div class="gray-box"></div>
+        </div>
+        <p style="text-align:center; margin-top:15px; font-weight:bold;">(b)</p>
+    </div>
+
+</body>
+</html>
+
+
